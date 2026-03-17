@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 60% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 40% 13%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 40% 13%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 38 95% 60%;
+    --primary-foreground: 220 60% 8%;
+
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 220 25% 16%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 200 80% 55%;
+    --accent-foreground: 220 60% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 38 95% 60%;
+
+    --radius: 1rem;
+
+    /* Weather-specific tokens */
+    --glass: 220 40% 15% / 0.4;
+    --glass-border: 220 30% 30% / 0.3;
+    --glass-hover: 220 40% 18% / 0.5;
+    --gradient-sky: linear-gradient(135deg, hsl(220 60% 12%), hsl(240 50% 15%), hsl(260 40% 18%));
+    --gradient-warm: linear-gradient(135deg, hsl(38 95% 60%), hsl(25 90% 55%));
+    --gradient-cool: linear-gradient(135deg, hsl(200 80% 55%), hsl(220 70% 50%));
+    --gradient-aurora: linear-gradient(135deg, hsl(280 60% 45%), hsl(200 80% 55%), hsl(160 60% 45%));
+    --shadow-glow: 0 0 40px hsl(38 95% 60% / 0.15);
+    --shadow-card: 0 8px 32px hsl(220 60% 4% / 0.4);
+    --shadow-elevated: 0 20px 60px hsl(220 60% 4% / 0.5);
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 220 40% 10%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 38 95% 60%;
+    --sidebar-primary-foreground: 220 60% 8%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 38 95% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background: hsl(var(--glass-hover));
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-2px);
+  }
+
+  .gradient-text-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-cool {
+    background: var(--gradient-cool);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-aurora {
+    background: var(--gradient-aurora);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .weather-bg {
+    background: var(--gradient-sky);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .weather-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 20%, hsl(260 50% 25% / 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, hsl(200 80% 30% / 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, hsl(38 95% 60% / 0.05) 0%, transparent 30%);
+    animation: aurora 20s ease-in-out infinite;
+  }
+
+  @keyframes aurora {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(3%, -3%) rotate(1deg); }
+    66% { transform: translate(-2%, 2%) rotate(-1deg); }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .metric-icon {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+    background: hsl(var(--glass));
+    backdrop-filter: blur(10px);
+  }
+
+  .glass {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    transition: all 0.3s ease;
+  }
+
+  .glass:hover {
+    background: hsl(var(--glass-hover));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+  }
+}
