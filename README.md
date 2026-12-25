@@ -1,6 +1,10 @@
-# 🌤️ SkyCast — Professional Weather Dashboard
+# SkyCast
 
-A modern, premium weather application built with React, TypeScript, and Tailwind CSS. Features a beautiful dark theme with glassmorphism effects, real-time weather data from Open-Meteo, and a responsive design that works on mobile and desktop.
+**Live: https://shrivansh-skycast.netlify.app**
+
+A weather dashboard for any city: the weather now, the next 12 hours and the week ahead. Built with React, TypeScript and Tailwind CSS, with data from Open-Meteo.
+
+![SkyCast showing the current weather, hourly forecast and 7-day forecast for New Delhi](docs/skycast.webp)
 
 ## Features
 
@@ -13,7 +17,7 @@ A modern, premium weather application built with React, TypeScript, and Tailwind
 - Dark gradient theme
 - React Query for efficient data fetching and caching
 - Radix UI primitives for accessible components
-- Playwright test suite included
+- Unit tests for city search and forecast data
 
 ## Tech Stack
 
@@ -26,7 +30,7 @@ A modern, premium weather application built with React, TypeScript, and Tailwind
 | Data Fetching | TanStack Query (React Query) |
 | Icons | Lucide React |
 | Animations | Framer Motion |
-| Testing | Playwright + Vitest |
+| Testing | Vitest |
 | Linting | ESLint |
 
 ## Quick Start
@@ -76,20 +80,13 @@ Weather/
   tailwind.config.ts
   vite.config.ts
   vitest.config.ts
-  playwright.config.ts
   package.json
 ```
 
 ## Testing
 
-This project includes:
-- **Vitest** for unit and component tests
-- **Playwright** for end-to-end browser testing
+`npm test` checks the city search and how Open-Meteo's answers become the forecast: rounding, conditions, icons, wind direction and missing values.
 
 ## API
 
 Weather data is sourced from [Open-Meteo](https://open-meteo.com/) — a free, open-source weather API that requires no API key.
-
-## License
-
-MIT
