@@ -1,0 +1,6 @@
+{
+  "name": "skycast",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/here"], "not_found_handling": "single-page-application" }
+}

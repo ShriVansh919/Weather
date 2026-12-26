@@ -1,27 +1,45 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>SkyCast - Professional Weather Dashboard</title>
-    <meta name="description" content="SkyCast - Professional Weather Dashboard" />
-    <meta name="author" content="SkyCast" />
-
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="SkyCast - Professional Weather Dashboard" />
-    <meta property="og:description" content="SkyCast - Professional Weather Dashboard" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://skycast-weather.com/og-image.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@SkyCastWeather" />
-    <meta name="twitter:image" content="https://skycast-weather.com/og-image.png" />
-  </head>
-
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SkyCast</title>
+<meta name="description" content="The weather, kept by a fine watch. Turn the hand to see the next 7 days.">
+<meta name="theme-color" content="#080504">
+<meta property="og:title" content="SkyCast">
+<meta property="og:description" content="The weather, kept by a fine watch.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/gilda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-hidden="true"></canvas>
+  <section class="read" id="read">
+    <button class="city" id="city"><h1 id="name">SkyCast</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+    <p class="temp" id="temp"></p>
+    <div class="say"><p class="word" id="word"></p><p class="line" id="line" role="status"></p></div>
+  </section>
+  <ol class="days" id="days" aria-label="Days"></ol>
+  <nav class="tools" id="tools" aria-label="Watch"></nav>
+  <div class="leave"><button class="find-city" id="find" hidden>Find a city</button><button class="done" id="done" hidden>Done</button></div>
+  <aside class="side" id="side">
+    <div class="when"><span id="slider" role="slider" tabindex="0" aria-label="Time" aria-valuemin="0" aria-valuemax="168" aria-valuenow="0"><b id="time">&nbsp;</b></span><button class="now" id="now" hidden>Now</button></div>
+    <ul class="list" id="list" aria-label="Details"></ul>
+    <dl class="past" id="past" hidden></dl>
+    <form class="looks" id="looks" hidden></form>
+    <a class="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo</a>
+  </aside>
+  <section class="box" id="box" aria-label="Your cities" hidden><p class="brand">Your cities</p></section>
+  <p class="toast" id="toast" role="status"></p>
+</main>
+<noscript>SkyCast needs JavaScript to draw the watch.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
 </html>
